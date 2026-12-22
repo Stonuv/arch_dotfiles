@@ -1,0 +1,17 @@
+[
+  {
+    "remarks": "Local addresses",
+    "outboundTag": "direct",
+    "ip": ["geoip:private"]
+  },
+  {
+    "remarks": "Local and Russian domains",
+    "outboundTag": "direct",
+    "domain": ["domain:localhost", "domain:local", "domain:lan", "domain:ru", "domain:su", "domain:xn--p1ai", "geosite:category-ru"]
+  },
+  {
+    "remarks": "Other destinations",
+    "outboundTag": "proxy",
+    "network": "tcp,udp"
+  }
+]
