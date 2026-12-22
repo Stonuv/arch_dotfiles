@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if (( EUID == 0 )); then
+    echo "Запусти от пользователя графического сеанса без sudo." >&2
+    exit 1
+fi
+cd -- "$(dirname -- "$0")"
+target=${XDG_CONFIG_HOME:-"$HOME/.config"}
+files=(waybar/config.jsonc waybar/style.css fuzzel/fuzzel.ini niri/config.kdl)
+for app in niri waybar fuzzel; do
+    command -v "$app" >/dev/null || { echo "Не установлен $app" >&2; exit 1; }
+done
+XDG_CONFIG_HOME="$PWD/.config" niri validate
+for file in "${files[@]}"; do
+    [[ -f .config/$file && ! -d $target/$file ]] || exit 1
+    if [[ -L $target/${file%/*} || -L $target/$file ]]; then
+        echo "Проверь символическую ссылку в $target/$file" >&2
+        exit 1
+    fi
+done
+mkdir -p "$target"
+backup=$(mktemp -d "$target/arch-dotfiles-backup.XXXXXXXX")
+echo "Резервная копия: $backup"
+for file in "${files[@]}"; do
+    if [[ -f $target/$file ]]; then
+        mkdir -p "$backup/${file%/*}"
+        cp -p "$target/$file" "$backup/$file"
+    fi
+done
+for file in "${files[@]}"; do
+    install -Dm644 ".config/$file" "$target/$file"
+done

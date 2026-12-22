@@ -1,0 +1,49 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "margin": "8 16 0 16",
+  "modules-left": ["custom/apps", "niri/workspaces", "niri/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "niri/language", "network", "pulseaudio", "battery"],
+  "custom/apps": {
+    "format": "≡",
+    "tooltip-format": "Приложения · Super+D",
+    "on-click": "fuzzel"
+  },
+  "niri/workspaces": {"format": "{value}"},
+  "niri/window": {"max-length": 22, "tooltip": false},
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%d.%m · %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "tray": {"icon-size": 16, "spacing": 9},
+  "niri/language": {
+    "format": "{short}",
+    "format-en": "EN",
+    "format-ru": "RU",
+    "on-click": "niri msg action switch-layout next"
+  },
+  "network": {
+    "format-wifi": "Wi-Fi {signalStrength}%",
+    "format-ethernet": "LAN",
+    "format-disconnected": "Offline",
+    "tooltip-format-wifi": "{essid} · {ipaddr}",
+    "on-click": "alacritty -e nmtui"
+  },
+  "pulseaudio": {
+    "format": "Vol {volume}%",
+    "format-muted": "Mute",
+    "scroll-step": 3,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "battery": {
+    "states": {"warning": 25, "critical": 12},
+    "format": "Bat {capacity}%",
+    "format-charging": "+ {capacity}%",
+    "format-full": "100%",
+    "interval": 15
+  }
+}

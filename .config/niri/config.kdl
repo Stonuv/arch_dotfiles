@@ -30,7 +30,7 @@ layout {
         on
         width 5
         active-gradient from="#eba54d" to="#80ab24" angle=135
-        inactive-color "#45475a"
+        inactive-color "#454e60"
         urgent-color "#e7666a"
     }
 }
@@ -50,7 +50,7 @@ spawn-at-startup "waybar"
 spawn-at-startup "mako"
 spawn-at-startup "nm-applet" "--indicator"
 spawn-at-startup "blueman-applet"
-spawn-at-startup "swaybg" "-c" "#1e1e2e"
+spawn-at-startup "swaybg" "-c" "#191e2a"
 
 binds {
     Mod+T { spawn "alacritty"; }
