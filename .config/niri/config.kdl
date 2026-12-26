@@ -52,6 +52,38 @@ window-rule {
     clip-to-geometry true
 }
 
+// Keep utility windows out of the tiled layout.
+window-rule {
+    match app-id=r#"^org\.pulseaudio\.pavucontrol$"#
+    open-floating true
+    default-column-width { fixed 760; }
+    default-window-height { fixed 520; }
+}
+
+window-rule {
+    match app-id="^blueman-manager$"
+    open-floating true
+    default-column-width { fixed 640; }
+    default-window-height { fixed 460; }
+}
+
+window-rule {
+    match app-id=r#"^(xdg-desktop-portal-(gtk|gnome)|org\.freedesktop\.impl\.portal\.desktop\.(gtk|gnome))$"#
+    match app-id=r#"^org\.gnome\.Nautilus$"# title="^(Open( File| Files| Folder)?|Save( As| File)?|Select (File|Files|Folder)|Открыть( файл| файлы| папку)?|Сохранить( как| файл)?|Выбрать (файл|файлы|папку))(…|[.]{3})?$"
+    open-floating true
+    default-column-width { fixed 960; }
+    default-window-height { fixed 640; }
+}
+
+window-rule {
+    match app-id="^firefox$" title="^(Picture-in-Picture|Картинка в картинке)$"
+    open-floating true
+    open-focused false
+    default-column-width { fixed 480; }
+    default-window-height { fixed 270; }
+    default-floating-position x=16 y=16 relative-to="bottom-right"
+}
+
 animations {
     workspace-switch {
         spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
