@@ -41,3 +41,5 @@ tooltip {
 #battery { padding-right: 14px; color: #bae67e; }
 #battery.warning:not(.charging) { color: #ffad66; }
 #battery.critical:not(.charging), #network.disconnected, #pulseaudio.muted { color: #ff7777; }
+#custom-socks { padding: 0 7px; color: #adb7c9; }
+#custom-socks.ready { color: #bae67e; }

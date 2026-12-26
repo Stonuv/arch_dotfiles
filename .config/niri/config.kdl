@@ -65,6 +65,7 @@ binds {
     Mod+R { switch-preset-column-width; }
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
+    Mod+Shift+V { spawn "gtk-launch" "v2rayN"; }
     Mod+V { toggle-window-floating; }
     Mod+C { center-column; }
     Mod+Left { focus-column-left; }

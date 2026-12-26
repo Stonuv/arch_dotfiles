@@ -1,0 +1,5 @@
+/.config/v2rayN/
+/v2rayN/*
+!/v2rayN/ru-direct.json
+/xray-backup-*/
+**/arch-dotfiles-backup.*/
