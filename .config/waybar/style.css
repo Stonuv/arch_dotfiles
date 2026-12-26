@@ -43,7 +43,7 @@ tooltip {
 #clock { font-weight: bold; color: #ffcc66; }
 #language { color: #d4bfff; }
 #network { color: #73d0ff; }
-#battery { padding-right: 14px; color: #bae67e; }
+#battery { color: #bae67e; }
 #battery.warning:not(.charging) { color: #ffad66; }
 #battery.critical:not(.charging), #network.disconnected, #pulseaudio.muted { color: #ff7777; }
 #custom-socks { padding: 0 7px; color: #adb7c9; }
@@ -57,3 +57,9 @@ tooltip {
 #power-profiles-daemon, #custom-updates { color: #d4bfff; }
 #power-profiles-daemon.performance, #custom-dnd.quiet { color: #ffcc66; }
 #privacy-item, #custom-system.high { color: #f28779; }
+#custom-control {
+    padding: 0 15px 0 10px;
+    color: #ffcc66;
+    font-size: 15px;
+}
+#custom-control:hover { background: #343c4d; }

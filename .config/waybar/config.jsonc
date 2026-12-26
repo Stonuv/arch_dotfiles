@@ -8,8 +8,13 @@
   "modules-right": [
     "privacy", "tray", "custom/updates", "custom/system", "custom/dnd",
     "niri/language", "bluetooth", "network", "custom/socks", "pulseaudio",
-    "power-profiles-daemon", "battery"
+    "power-profiles-daemon", "battery", "custom/control"
   ],
+  "custom/control": {
+    "format": "",
+    "tooltip-format": "Управление · Super+A",
+    "on-click": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/mirage/toggle.sh\""
+  },
   "custom/apps": {
     "format": "",
     "tooltip-format": "Приложения · Super+D",

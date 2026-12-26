@@ -27,6 +27,7 @@ pipewire-pulse
 playerctl
 python
 python-emoji
+quickshell
 swaybg
 swayidle
 swaylock

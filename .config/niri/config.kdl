@@ -121,6 +121,7 @@ spawn-sh-at-startup "dir=\"${XDG_CONFIG_HOME:-$HOME/.config}/swayidle\"; if test
 
 binds {
     Mod+Escape { spawn-sh "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/power.sh\""; }
+    Mod+A repeat=false { spawn-sh "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/mirage/toggle.sh\""; }
     Mod+M repeat=false { spawn "alacritty" "--class" "btop" "-e" "btop"; }
     Mod+T { spawn "alacritty"; }
     Mod+D { spawn "fuzzel"; }
