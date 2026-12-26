@@ -1,0 +1,8 @@
+{
+  "logo": { "type": "small" },
+  "display": { "separator": "  ", "color": { "keys": "cyan", "title": "yellow" } },
+  "modules": [
+    "title", "separator", "os", "kernel", "uptime", "shell", "wm",
+    "terminal", "cpu", "gpu", "memory", "battery", "break", "colors"
+  ]
+}

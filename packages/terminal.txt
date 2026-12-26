@@ -1,0 +1,9 @@
+alacritty
+fastfetch
+git
+starship
+ttf-jetbrains-mono-nerd
+zsh
+zsh-autosuggestions
+zsh-completions
+zsh-syntax-highlighting
