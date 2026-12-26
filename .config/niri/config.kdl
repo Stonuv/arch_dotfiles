@@ -84,6 +84,13 @@ window-rule {
     default-floating-position x=16 y=16 relative-to="bottom-right"
 }
 
+window-rule {
+    match app-id="^btop$"
+    open-floating true
+    default-column-width { proportion 0.72; }
+    default-window-height { proportion 0.75; }
+}
+
 animations {
     workspace-switch {
         spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
@@ -112,6 +119,7 @@ spawn-sh-at-startup "dir=\"${XDG_CONFIG_HOME:-$HOME/.config}/swayidle\"; if test
 
 binds {
     Mod+Escape { spawn-sh "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/power.sh\""; }
+    Mod+M repeat=false { spawn "alacritty" "--class" "btop" "-e" "btop"; }
     Mod+T { spawn "alacritty"; }
     Mod+D { spawn "fuzzel"; }
     Mod+E { spawn "thunar"; }

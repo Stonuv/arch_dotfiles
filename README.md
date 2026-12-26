@@ -40,6 +40,7 @@ Pavucontrol (760×520), Blueman (640×460) и диалоги файловых п
 | Клавиши | Действие |
 |---|---|
 | Super+T / D / E / B | Alacritty / Fuzzel / Thunar / Firefox |
+| Super+M | Открыть Btop в плавающем окне, выход по Q |
 | Super+O / R / Q | Обзор / ширина колонки / закрыть окно |
 | Super+1…9 | Перейти на рабочее пространство |
 | Super+Alt+L | Заблокировать через Swaylock |
@@ -101,6 +102,7 @@ bash install-terminal.sh --packages
 | Конфиг | Что меняет |
 |---|---|
 | [Alacritty](.config/alacritty/alacritty.toml) | Палитра Ayu Mirage, JetBrainsMono Nerd Font и окно без заголовка. Закрытие через Super+Q |
+| [Btop](.config/btop/btop.conf) | [Ayu Mirage](.config/btop/themes/ayu-mirage.theme), процессор, память, сеть и процессы. Обновление каждые 2 секунды |
 | [Zsh](.config/zsh/arch-dotfiles.zsh) | История, дополнение команд, подсказки, подсветка синтаксиса и сокращения |
 | [Starship](.config/starship.toml) | Текущая папка, ветка и статус Git, время долгих команд и цвет результата |
 | [Fastfetch](.config/fastfetch/config.jsonc) | Система, сеанс и оборудование с иконками по команде `ff` |

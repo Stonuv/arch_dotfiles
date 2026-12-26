@@ -13,13 +13,13 @@ case ${1:-} in
     '') ;;
     *) echo "Usage: bash install-terminal.sh [--packages]" >&2; exit 2 ;;
 esac
-for app in zsh starship fastfetch alacritty; do
+for app in zsh starship fastfetch alacritty btop; do
     command -v "$app" >/dev/null || { echo "Не установлен $app. Запусти bash install-terminal.sh --packages" >&2; exit 1; }
 done
 target=${XDG_CONFIG_HOME:-$HOME/.config}
 rc=${ZDOTDIR:-$HOME}/.zshrc
 line='source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/arch-dotfiles.zsh"'
-files=(alacritty/alacritty.toml fastfetch/config.jsonc starship.toml zsh/arch-dotfiles.zsh)
+files=(btop/btop.conf btop/themes/ayu-mirage.theme alacritty/alacritty.toml fastfetch/config.jsonc starship.toml zsh/arch-dotfiles.zsh)
 zsh -n .config/zsh/arch-dotfiles.zsh
 for path in "$rc" "${files[@]/#/$target/}"; do
     if [[ -L $path || -L ${path%/*} || ( -e $path && ! -f $path ) ]]; then

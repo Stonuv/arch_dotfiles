@@ -1,4 +1,5 @@
 alacritty
+btop
 fastfetch
 git
 starship
