@@ -4,6 +4,7 @@ bluez
 bluez-utils
 breeze-cursors
 brightnessctl
+cliphist
 dconf
 firefox
 fuzzel
@@ -25,6 +26,7 @@ pipewire-audio
 pipewire-pulse
 playerctl
 python
+python-emoji
 swaybg
 swayidle
 swaylock

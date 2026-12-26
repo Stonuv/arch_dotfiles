@@ -71,6 +71,7 @@ animations {
 
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
+spawn-sh-at-startup "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/clipboard/menu.sh\" watch"
 spawn-at-startup "swayosd-server"
 spawn-at-startup "nm-applet" "--indicator"
 spawn-at-startup "blueman-applet"
@@ -93,6 +94,9 @@ binds {
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
     Mod+Shift+V { spawn "gtk-launch" "v2rayN"; }
+    Super+Alt+V repeat=false { spawn-sh "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/clipboard/menu.sh\" list"; }
+    Super+Alt+C repeat=false { spawn-sh "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/clipboard/menu.sh\" clear"; }
+    Super+Period repeat=false { spawn-sh "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/clipboard/menu.sh\" emoji"; }
     Mod+V { toggle-window-floating; }
     Mod+C { center-column; }
     Mod+Left { focus-column-left; }
