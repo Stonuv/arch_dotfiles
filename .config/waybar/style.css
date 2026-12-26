@@ -28,12 +28,17 @@ tooltip {
     box-shadow: none;
     text-shadow: none;
     color: #b8c2d4;
-    margin: 5px 2px;
-    padding: 0 8px;
+    margin: 2px 5px;
+    min-width: 0;
+    padding: 0 12px;
     border-radius: 6px;
 }
 #workspaces button:hover { background: #343c4d; }
-#workspaces button.focused { background: #ffcc66; color: #191e2a; }
+#workspaces button.focused {
+    background: #ffcc66;
+    color: #191e2a;
+    border-radius: 0;
+}
 #window { color: #adb7c9; }
 #clock { font-weight: bold; color: #ffcc66; }
 #language { color: #d4bfff; }
