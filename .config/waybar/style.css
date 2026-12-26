@@ -6,7 +6,7 @@
 window#waybar {
     color: #d9d7ce;
     background: #1f2430;
-    border-radius: 10px;
+    border-radius: 0;
 }
 tooltip {
     background: #242936;
