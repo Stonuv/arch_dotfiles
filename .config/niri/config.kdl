@@ -1,4 +1,6 @@
 // Оформление по мотивам github.com/Andrey0189/arch-dotfiles
+include optional=true "qt.kdl"
+
 cursor {
     xcursor-theme "breeze_cursors"
     xcursor-size 24
