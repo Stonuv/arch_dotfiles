@@ -25,7 +25,7 @@
 | `/etc/sudoers` | Доступ группы wheel к sudo с паролем, правки через visudo |
 | `~/.config/niri/config.kdl` | Раскладки, тачпад, окна, анимации, автозапуск и сочетания клавиш |
 
-Для Radeon выбрали Mesa и RADV, для звука PipeWire и WirePlumber, для Bluetooth BlueZ. Сеанс Wayland запускается командой `niri-session` из TTY от обычного пользователя.
+Для Radeon выбрали Mesa и RADV, для звука PipeWire и WirePlumber, для Bluetooth BlueZ. Сеанс Wayland запускается через ReGreet или командой `niri-session` из TTY от обычного пользователя.
 
 ## Профиль Niri
 
@@ -136,3 +136,26 @@ touch "${XDG_CONFIG_HOME:-$HOME/.config}/swayidle/enabled"
 ```
 
 Для отключения переименуй этот файл в enabled.off. Изменения вступят в силу со следующего входа в Niri. Установщик сохраняет твой выбор. Таймер не переводит ноутбук в сон.
+
+## Графический вход в Niri
+
+[Установщик](install-login.sh) предназначен для Arch с systemd, рабочим Niri и загрузкой в graphical.target. Запускай на ноутбуке из корня репозитория от обычного пользователя. Ключ --packages выполняет полное обновление и устанавливает [пакеты входа](packages/login.txt).
+
+```bash
+bash install-login.sh --packages
+```
+
+Сохрани напечатанную команду отката. Заверши работу в приложениях и перезагрузи ноутбук. Выбери своего пользователя и **Niri**, введи пароль. При первом входе раскладка английская. Super+Space меняет её на русскую.
+
+- [greetd](system/greetd/config.toml) запускает Cage и ReGreet на tty1 под пользователем greeter. Автовход отключён. PAM и текущий сеанс не меняются.
+- [ReGreet](system/greetd/regreet.toml) показывает часы и фон Mirage. Копия обоев в /usr/local/share/backgrounds/arch-dotfiles доступна до входа. Для обновления фона повтори установку без --packages.
+- Swaylock по-прежнему отвечает за блокировку открытого сеанса.
+
+Если экран входа не появился, нажми **Ctrl+Alt+F3**, войди своим логином и паролем и проверь журнал:
+
+```bash
+journalctl -b -u greetd --no-pager -n 60
+sudo find /var/backups -maxdepth 1 -name "arch-greetd.*"
+```
+
+Для отката выполни напечатанную при установке команду вида `sudo bash /var/backups/arch-greetd.XXXXXXXX/restore.sh` с реальным именем каталога, затем `sudo reboot`. Если greetd раньше был выключен, после отката можно снова запустить `niri-session` из консоли. Установленные пакеты останутся.

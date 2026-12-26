@@ -1,0 +1,8 @@
+cage
+greetd
+greetd-regreet
+breeze-cursors
+papirus-icon-theme
+noto-fonts
+glycin
+python

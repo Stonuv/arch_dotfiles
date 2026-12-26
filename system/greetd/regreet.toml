@@ -1,0 +1,22 @@
+skip_selection = false
+
+[background]
+path = "/usr/local/share/backgrounds/arch-dotfiles/mirage.png"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+cursor_theme_name = "breeze_cursors"
+icon_theme_name = "Papirus-Dark"
+font_name = "Noto Sans 12"
+
+[appearance]
+greeting_msg = "Добро пожаловать"
+
+[widget.clock]
+format = "%d.%m.%Y  ·  %H:%M"
+resolution = "1s"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
