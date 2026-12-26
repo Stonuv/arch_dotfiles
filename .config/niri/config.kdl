@@ -71,6 +71,7 @@ animations {
 
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
+spawn-at-startup "swayosd-server"
 spawn-at-startup "nm-applet" "--indicator"
 spawn-at-startup "blueman-applet"
 spawn-sh-at-startup "exec swaybg -c '#191e2a' -i \"${XDG_CONFIG_HOME:-$HOME/.config}/wallpapers/mirage.png\" -m fill"
@@ -122,11 +123,12 @@ binds {
     Mod+Shift+9 { move-column-to-workspace 9; }
     Mod+Shift+Slash { show-hotkey-overlay; }
     Print { screenshot; }
-    XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+" "-l" "1.0"; }
-    XF86AudioLowerVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
-    XF86AudioMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    XF86AudioMicMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    XF86MonBrightnessUp { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    XF86AudioRaiseVolume { spawn "swayosd-client" "--output-volume" "+5"; }
+    XF86AudioLowerVolume { spawn "swayosd-client" "--output-volume" "-5"; }
+    XF86AudioMute repeat=false { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
+    XF86AudioMicMute repeat=false { spawn "swayosd-client" "--input-volume" "mute-toggle"; }
+    XF86MonBrightnessUp { spawn "swayosd-client" "--brightness" "+10"; }
+    XF86MonBrightnessDown { spawn "swayosd-client" "--brightness" "-10"; }
+    Caps_Lock repeat=false { spawn "swayosd-client" "--caps-lock"; }
     Mod+Shift+E { quit; }
 }

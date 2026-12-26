@@ -28,6 +28,7 @@ python
 swaybg
 swayidle
 swaylock
+swayosd
 thunar
 vulkan-radeon
 waybar

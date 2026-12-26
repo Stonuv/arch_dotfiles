@@ -1,0 +1,20 @@
+window#osd {
+    background: #1f2430;
+    border: 2px solid #454e60;
+    border-radius: 12px;
+    color: #d9d7ce;
+    font: 14px "JetBrainsMono Nerd Font", monospace;
+}
+window#osd #container { margin: 14px 20px; }
+window#osd image { color: #ffcc66; }
+window#osd image:disabled { color: #f28779; }
+window#osd progressbar:disabled { opacity: 0.45; }
+window#osd trough, window#osd progress {
+    min-height: 7px;
+    min-width: 2px;
+    margin: 0;
+    border: none;
+    border-radius: 4px;
+    background: #454e60;
+}
+window#osd progress { background: #ffcc66; }
