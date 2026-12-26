@@ -29,7 +29,7 @@
 
 ## Профиль Niri
 
-В [config.kdl](.config/niri/config.kdl) адаптированы идеи из [конфига Andrey0189](https://github.com/Andrey0189/arch-dotfiles/blob/master/.config/niri/config.kdl). Отступы 16 пикселей, градиентная рамка, три ширины колонок и анимации по 140 мс. Рамки шириной 3 пикселя, скругление 12 пикселей и мягкие тени. Сохранили Alt+Shift вместо Caps Lock. Отдельный theme.kdl и скрипты автора не нужны.
+В [config.kdl](.config/niri/config.kdl) адаптированы идеи из [конфига Andrey0189](https://github.com/Andrey0189/arch-dotfiles/blob/master/.config/niri/config.kdl). Отступы 16 пикселей, градиентная рамка, три ширины колонок и анимации по 140 мс. Рамки шириной 3 пикселя, скругление 12 пикселей и мягкие тени. Английская и русская раскладки переключаются через `Super + Space`. Отдельный theme.kdl и скрипты автора не нужны.
 
 В автозапуске Waybar, Mako, nm-applet, Blueman и Swaybg. Автоблокировка не настроена.
 
