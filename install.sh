@@ -6,7 +6,7 @@ if (( EUID == 0 )); then
 fi
 cd -- "$(dirname -- "$0")"
 target=${XDG_CONFIG_HOME:-"$HOME/.config"}
-files=(waybar/config.jsonc waybar/style.css waybar/socks-status.py fuzzel/fuzzel.ini mako/config wallpapers/mirage.png swaylock/config swayidle/config niri/config.kdl)
+files=(waybar/config.jsonc waybar/style.css waybar/socks-status.py fuzzel/fuzzel.ini mako/config wallpapers/mirage.png swaylock/config swayidle/config niri/power.sh niri/config.kdl)
 for app in niri waybar fuzzel mako swaybg swayidle swaylock python3 gtk-launch; do
     command -v "$app" >/dev/null || { echo "Не установлен $app" >&2; exit 1; }
 done

@@ -77,6 +77,7 @@ spawn-sh-at-startup "exec swaybg -c '#191e2a' -i \"${XDG_CONFIG_HOME:-$HOME/.con
 spawn-sh-at-startup "dir=\"${XDG_CONFIG_HOME:-$HOME/.config}/swayidle\"; if test -f \"$dir/enabled\"; then exec swayidle -w -C \"$dir/config\"; fi"
 
 binds {
+    Mod+Escape { spawn-sh "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/power.sh\""; }
     Mod+T { spawn "alacritty"; }
     Mod+D { spawn "fuzzel"; }
     Mod+E { spawn "thunar"; }

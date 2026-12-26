@@ -47,6 +47,8 @@
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
   "battery": {
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/power.sh\"",
+    "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/power.sh\" profiles",
     "states": {"warning": 25, "critical": 12},
     "format": "{icon}  {capacity}%",
     "format-charging": " {capacity}%",
