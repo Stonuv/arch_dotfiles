@@ -1,0 +1,25 @@
+color=191e2a
+scaling=fill
+font=Noto Sans
+font-size=19
+indicator-radius=78
+indicator-thickness=5
+indicator-idle-visible
+show-keyboard-layout
+indicator-caps-lock
+inside-color=191e2af0
+ring-color=ffcc66
+line-uses-inside
+separator-color=191e2a
+text-color=d9d7ce
+key-hl-color=bae67e
+bs-hl-color=73d0ff
+inside-wrong-color=372631
+ring-wrong-color=f28779
+text-wrong-color=ffd6cf
+inside-ver-color=1f2430
+ring-ver-color=73d0ff
+text-ver-color=73d0ff
+layout-bg-color=1f2430
+layout-text-color=ffcc66
+layout-border-color=454e60

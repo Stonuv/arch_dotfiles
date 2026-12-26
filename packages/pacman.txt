@@ -1,9 +1,13 @@
+adw-gtk-theme
 blueman
 bluez
 bluez-utils
+breeze-cursors
 brightnessctl
+dconf
 firefox
 fuzzel
+gsettings-desktop-schemas
 gtk3
 libnotify
 mako
@@ -13,6 +17,7 @@ networkmanager
 niri
 noto-fonts
 noto-fonts-emoji
+papirus-icon-theme
 pavucontrol
 pipewire
 pipewire-alsa

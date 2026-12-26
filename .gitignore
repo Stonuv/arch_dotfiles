@@ -4,3 +4,4 @@
 /xray-backup-*/
 **/arch-dotfiles-backup.*/
 **/arch-terminal-backup.*/
+/.config/swayidle/enabled

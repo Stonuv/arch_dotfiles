@@ -31,7 +31,7 @@
 
 В [config.kdl](.config/niri/config.kdl) адаптированы идеи из [конфига Andrey0189](https://github.com/Andrey0189/arch-dotfiles/blob/master/.config/niri/config.kdl). Отступы 16 пикселей, градиентная рамка, три ширины колонок и анимации по 140 мс. Рамки шириной 3 пикселя, скругление 12 пикселей и мягкие тени. Английская и русская раскладки переключаются через `Super + Space`. Отдельный theme.kdl и скрипты автора не нужны.
 
-В автозапуске Waybar, Mako, nm-applet, Blueman и Swaybg. Автоблокировка не настроена.
+В автозапуске Waybar, Mako, nm-applet, Blueman и Swaybg. Автоблокировка включается отдельно.
 
 | Клавиши | Действие |
 |---|---|
@@ -61,7 +61,7 @@ XDG_CONFIG_HOME="$PWD/.config" niri validate
 
 ### Установка на ноутбуке
 
-Запусти из каталога репозитория в домашней папке обычного пользователя. Скрипт проверяет Niri, сохраняет предыдущие версии шести файлов в отдельную папку в каталоге настроек и выводит её путь. Другие файлы не удаляются.
+Запусти из каталога репозитория в домашней папке обычного пользователя. Скрипт проверяет Niri, сохраняет предыдущие версии девяти файлов в отдельную папку в каталоге настроек и выводит её путь. Другие файлы не удаляются.
 
 ```bash
 bash install.sh
@@ -108,3 +108,31 @@ bash install-terminal.sh --packages
 - [terminal.txt](packages/terminal.txt) — терминал и оболочка.
 - [pacman.txt](packages/pacman.txt) — дополнительные пакеты рабочего стола Niri. Для обоих списков выполни `sudo pacman -Syu --needed - < <(cat packages/terminal.txt packages/pacman.txt)` в Bash или Zsh.
 - [aur.txt](packages/aur.txt) — необязательный Herdr. В Bash или Zsh выполни `paru -S --needed $(cat packages/aur.txt)` и проверь PKGBUILD перед сборкой.
+
+## Оформление и блокировка
+
+![Обои Mirage](.config/wallpapers/mirage.png)
+
+[Обои Mirage](.config/wallpapers/mirage.png) рассчитаны на экран 16:10. Swaybg заполняет экран с сохранением пропорций. Для другого фона замени файл mirage.png после установки. Niri использует курсор Breeze размером 24.
+
+На уже настроенном ноутбуке запусти из каталога репозитория в терминале Niri:
+
+```bash
+sudo pacman -Syu --needed adw-gtk-theme breeze-cursors papirus-icon-theme gsettings-desktop-schemas dconf swaybg swayidle swaylock
+bash install.sh
+bash theme.sh
+```
+
+[theme.sh](theme.sh) задаёт adw-gtk3-dark для GTK 3, предпочтение тёмной схемы для совместимых приложений, значки Papirus Dark и курсор Breeze. Скрипт выводит команду восстановления предыдущих значений GSettings. Приложения с собственной темой могут её сохранить. Чтобы обновить фон, сохрани работу, выйди через Super+Shift+E и запусти niri-session снова.
+
+### Блокировка по желанию
+
+Сначала нажми **Super+Alt+L** и проверь вход с паролем пользователя. [Swaylock](.config/swaylock/config) показывает раскладку и состояние Caps Lock. Переключение языка — Super+Space.
+
+После проверки включи [блокировку](.config/swayidle/config) через 10 минут бездействия и перед сном:
+
+```bash
+touch "${XDG_CONFIG_HOME:-$HOME/.config}/swayidle/enabled"
+```
+
+Для отключения переименуй этот файл в enabled.off. Изменения вступят в силу со следующего входа в Niri. Установщик сохраняет твой выбор. Таймер не переводит ноутбук в сон.

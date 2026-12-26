@@ -1,4 +1,9 @@
 // Оформление по мотивам github.com/Andrey0189/arch-dotfiles
+cursor {
+    xcursor-theme "breeze_cursors"
+    xcursor-size 24
+}
+
 input {
     keyboard {
         xkb {
@@ -68,7 +73,8 @@ spawn-at-startup "waybar"
 spawn-at-startup "mako"
 spawn-at-startup "nm-applet" "--indicator"
 spawn-at-startup "blueman-applet"
-spawn-at-startup "swaybg" "-c" "#191e2a"
+spawn-sh-at-startup "exec swaybg -c '#191e2a' -i \"${XDG_CONFIG_HOME:-$HOME/.config}/wallpapers/mirage.png\" -m fill"
+spawn-sh-at-startup "dir=\"${XDG_CONFIG_HOME:-$HOME/.config}/swayidle\"; if test -f \"$dir/enabled\"; then exec swayidle -w -C \"$dir/config\"; fi"
 
 binds {
     Mod+T { spawn "alacritty"; }
