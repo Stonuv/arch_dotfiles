@@ -124,6 +124,7 @@ binds {
     Mod+A repeat=false { spawn-sh "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/mirage/toggle.sh\""; }
     Mod+M repeat=false { spawn "alacritty" "--class" "btop" "-e" "btop"; }
     Mod+T { spawn "alacritty"; }
+    Mod+Shift+T repeat=false { spawn-sh "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/ayu/theme.py\""; }
     Mod+D { spawn "fuzzel"; }
     Mod+E { spawn "thunar"; }
     Mod+B { spawn "firefox"; }

@@ -41,6 +41,7 @@ Pavucontrol (760×520), Blueman (640×460) и диалоги файловых п
 |---|---|
 | Super+T / D / E / B | Alacritty / Fuzzel / Thunar / Firefox |
 | Super+A | Центр управления Quickshell |
+| Super+Shift+T | Выбор темы Ayu через Fuzzel |
 | Super+M | Открыть Btop в плавающем окне, выход по Q |
 | Super+O / R / Q | Обзор / ширина колонки / закрыть окно |
 | Super+1…9 | Перейти на рабочее пространство |
@@ -57,6 +58,22 @@ Pavucontrol (760×520), Blueman (640×460) и диалоги файловых п
 ```bash
 XDG_CONFIG_HOME="$PWD/.config" niri validate
 ```
+
+### Переключение тем Ayu
+
+После `bash install.sh` нажми **Super+Shift+T**. Точка отмечает текущую тему, Enter применяет выбор, Esc закрывает меню. Для прямого запуска используй одну из команд
+
+```bash
+python3 ~/.config/ayu/theme.py mirage
+python3 ~/.config/ayu/theme.py dark
+python3 ~/.config/ayu/theme.py light
+```
+
+[Палитра](.config/ayu/palette.json) хранит цвета по ролям. Три значения в каждой строке соответствуют Mirage, Dark и Light. Редактируй установленный файл в `~/.config/ayu/` и повторно выбери тему. В каждом столбце используй уникальные шестизначные HEX без решётки.
+
+Скрипт заменяет известные цвета в установленных конфигах Niri, Waybar, Mako, Fuzzel, Quickshell, SwayOSD, Swaylock, Alacritty, Starship и Btop. Обои берутся из `~/.config/wallpapers/{mirage,dark,light}.png`. Для Dark и Light используются системные темы GTK и палитры Qt6ct на базе Fusion, если Qt6ct настроен. Mirage возвращает исходные настройки GTK и Qt. Уже открытые приложения могут потребовать перезапуска.
+
+Перед записью скрипт проверяет конфигурацию Niri и сохраняет изменяемые файлы в `~/.config/arch-ayu-backup.*`. Текущая палитра записана в `~/.config/ayu/current.json`. Для проверки в отдельном каталоге используй `XDG_CONFIG_HOME=/путь/к/копии python3 ~/.config/ayu/theme.py dark --offline`. В этом режиме скрипт не трогает GSettings и процессы сеанса. После повторной установки dotfiles выбери тему заново.
 
 ### Панель и меню в стиле Ayu Mirage
 
