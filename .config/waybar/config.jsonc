@@ -3,9 +3,13 @@
   "position": "top",
   "height": 36,
   "margin": "8 16 0 16",
-  "modules-left": ["custom/apps", "niri/workspaces", "niri/window"],
+  "modules-left": ["custom/apps", "niri/workspaces", "niri/window", "mpris"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "niri/language", "network", "custom/socks", "pulseaudio", "battery"],
+  "modules-right": [
+    "privacy", "tray", "custom/updates", "custom/system", "custom/dnd",
+    "niri/language", "bluetooth", "network", "custom/socks", "pulseaudio",
+    "power-profiles-daemon", "battery"
+  ],
   "custom/apps": {
     "format": "",
     "tooltip-format": "Приложения · Super+D",
@@ -13,6 +17,46 @@
   },
   "niri/workspaces": {"format": "{value}"},
   "niri/window": {"max-length": 22, "tooltip": false},
+  "mpris": {
+    "format": "{status_icon}  {title}",
+    "format-stopped": "",
+    "status-icons": {"playing": "", "paused": "", "stopped": ""},
+    "max-length": 28,
+    "tooltip-format": "{artist} · {title}\nЛКМ — пауза / пуск · СКМ — назад · ПКМ — вперёд"
+  },
+  "privacy": {
+    "icon-size": 16,
+    "modules": [{"type": "audio-in"}, {"type": "screenshare"}]
+  },
+  "bluetooth": {
+    "format": "",
+    "format-connected": " {num_connections}",
+    "tooltip-format-connected": "Bluetooth\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "format-icons": {"default": "", "balanced": "", "performance": "", "power-saver": ""},
+    "tooltip-format": "Профиль питания · {profile}\nНажми для переключения"
+  },
+  "custom/system": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/system-status.py\"",
+    "return-type": "json",
+    "exec-on-event": false,
+    "on-click": "alacritty --class btop -e btop"
+  },
+  "custom/dnd": {
+    "exec": "if makoctl mode | grep -qx do-not-disturb; then printf '\\nТолько критические уведомления\\nquiet\\n'; else printf '\\nУведомления включены\\nnormal\\n'; fi",
+    "interval": 10,
+    "on-click": "makoctl mode -t do-not-disturb"
+  },
+  "custom/updates": {
+    "exec": "n=$(pacman -Quq | wc -l); if [ \"$n\" -gt 0 ]; then printf '  %s\\nОбновления по локальной базе pacman\\n' \"$n\"; fi",
+    "interval": 1800,
+    "hide-empty-text": true,
+    "on-click": "alacritty --hold -e pacman -Qu"
+  },
   "clock": {
     "format": "  {:%H:%M}",
     "format-alt": "{:%d.%m · %H:%M}",
@@ -20,7 +64,7 @@
   },
   "tray": {"icon-size": 16, "spacing": 9},
   "niri/language": {
-    "format": "{short}",
+    "format": "{}",
     "format-en": "EN",
     "format-ru": "RU",
     "on-click": "niri msg action switch-layout next"

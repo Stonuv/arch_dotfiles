@@ -25,3 +25,9 @@ default-timeout=3500
 border-color=#f28779
 default-timeout=0
 ignore-timeout=1
+
+[mode=do-not-disturb]
+invisible=1
+
+[mode=do-not-disturb urgency=critical]
+invisible=0

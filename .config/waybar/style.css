@@ -48,3 +48,12 @@ tooltip {
 #battery.critical:not(.charging), #network.disconnected, #pulseaudio.muted { color: #ff7777; }
 #custom-socks { padding: 0 7px; color: #adb7c9; }
 #custom-socks.ready { color: #bae67e; }
+
+#mpris, #bluetooth, #power-profiles-daemon, #custom-system,
+#custom-dnd, #custom-updates, #privacy-item { padding: 0 8px; }
+#mpris, #power-profiles-daemon.power-saver { color: #95e6cb; }
+#mpris.paused, #custom-dnd { color: #adb7c9; }
+#bluetooth, #custom-system { color: #73d0ff; }
+#power-profiles-daemon, #custom-updates { color: #d4bfff; }
+#power-profiles-daemon.performance, #custom-dnd.quiet { color: #ffcc66; }
+#privacy-item, #custom-system.high { color: #f28779; }
