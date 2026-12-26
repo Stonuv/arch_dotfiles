@@ -1,4 +1,5 @@
 [window]
+decorations = "None"
 padding = { x = 14, y = 12 }
 dynamic_padding = true
 opacity = 0.97

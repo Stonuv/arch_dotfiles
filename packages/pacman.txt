@@ -5,6 +5,7 @@ brightnessctl
 firefox
 fuzzel
 gtk3
+libnotify
 mako
 mesa
 network-manager-applet

@@ -6,8 +6,8 @@ if (( EUID == 0 )); then
 fi
 cd -- "$(dirname -- "$0")"
 target=${XDG_CONFIG_HOME:-"$HOME/.config"}
-files=(waybar/config.jsonc waybar/style.css waybar/socks-status.py fuzzel/fuzzel.ini niri/config.kdl)
-for app in niri waybar fuzzel python3 gtk-launch; do
+files=(waybar/config.jsonc waybar/style.css waybar/socks-status.py fuzzel/fuzzel.ini mako/config niri/config.kdl)
+for app in niri waybar fuzzel mako python3 gtk-launch; do
     command -v "$app" >/dev/null || { echo "Не установлен $app" >&2; exit 1; }
 done
 XDG_CONFIG_HOME="$PWD/.config" niri validate

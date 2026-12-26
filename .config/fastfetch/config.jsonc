@@ -1,8 +1,20 @@
 {
-  "logo": { "type": "small" },
+  "logo": { "type": "small", "padding": { "right": 3 } },
   "display": { "separator": "  ", "color": { "keys": "cyan", "title": "yellow" } },
   "modules": [
-    "title", "separator", "os", "kernel", "uptime", "shell", "wm",
-    "terminal", "cpu", "gpu", "memory", "battery", "break", "colors"
+    "title", "separator",
+    { "type": "os", "key": "  OS" },
+    { "type": "kernel", "key": "  Kernel" },
+    { "type": "uptime", "key": "  Uptime" },
+    "break",
+    { "type": "wm", "key": "  WM", "keyColor": "magenta" },
+    { "type": "terminal", "key": "  Term", "keyColor": "magenta" },
+    { "type": "shell", "key": "  Shell", "keyColor": "magenta" },
+    "break",
+    { "type": "cpu", "key": "  CPU", "keyColor": "green" },
+    { "type": "gpu", "key": "  GPU", "keyColor": "green" },
+    { "type": "memory", "key": "󰍛  RAM", "keyColor": "green" },
+    { "type": "battery", "key": "  Power", "keyColor": "green" },
+    "break", "colors"
   ]
 }

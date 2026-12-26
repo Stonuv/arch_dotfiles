@@ -19,7 +19,7 @@ if __name__ == "__main__":
     ok = ready(port)
     message = "отвечает" if ok else "недоступен"
     print(json.dumps({
-        "text": "SOCKS ✓" if ok else "SOCKS –",
+        "text": "󰌆 ✓" if ok else "󰌆 –",
         "class": "ready" if ok else "offline",
         "tooltip": f"SOCKS5 на 127.0.0.1:{port} {message}\nОткрыть v2rayN · Super+Shift+V",
     }, ensure_ascii=False))

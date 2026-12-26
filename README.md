@@ -29,7 +29,7 @@
 
 ## Профиль Niri
 
-В [config.kdl](.config/niri/config.kdl) адаптированы идеи из [конфига Andrey0189](https://github.com/Andrey0189/arch-dotfiles/blob/master/.config/niri/config.kdl). Отступы 16 пикселей, градиентная рамка, три ширины колонок и анимации по 150 мс. Сохранили Alt+Shift вместо Caps Lock. Отдельный theme.kdl и скрипты автора не нужны.
+В [config.kdl](.config/niri/config.kdl) адаптированы идеи из [конфига Andrey0189](https://github.com/Andrey0189/arch-dotfiles/blob/master/.config/niri/config.kdl). Отступы 16 пикселей, градиентная рамка, три ширины колонок и анимации по 140 мс. Рамки шириной 3 пикселя, скругление 12 пикселей и мягкие тени. Сохранили Alt+Shift вместо Caps Lock. Отдельный theme.kdl и скрипты автора не нужны.
 
 В автозапуске Waybar, Mako, nm-applet, Blueman и Swaybg. Автоблокировка не настроена.
 
@@ -52,12 +52,16 @@ XDG_CONFIG_HOME="$PWD/.config" niri validate
 ### Панель и меню в стиле Ayu Mirage
 
 - [Waybar](.config/waybar/config.jsonc) показывает рабочие пространства, заголовок окна, часы, трей, раскладку, сеть, звук и заряд. [style.css](.config/waybar/style.css) задаёт цвета и отступы.
-- [Fuzzel](.config/fuzzel/fuzzel.ini) открывается по Super+D или щелчку по ≡.
+- [Fuzzel](.config/fuzzel/fuzzel.ini) открывается по Super+D или щелчку по значку Arch.
 - Нажми на раскладку для переключения, на сеть для nmtui, на часы для даты. Щелчок по громкости открывает pavucontrol, правый щелчок выключает звук.
+
+### Уведомления
+
+[Настройки Mako](.config/mako/config) размещают до трёх уведомлений справа вверху. Голубая рамка означает низкий приоритет, золотая — обычный. Критические уведомления с коралловой рамкой остаются до закрытия. Super+Shift+N закрывает текущее уведомление. Для проверки выполни `notify-send "Arch Linux" "Уведомления работают"`.
 
 ### Установка на ноутбуке
 
-Запусти из каталога репозитория в домашней папке обычного пользователя. Скрипт проверяет Niri, сохраняет предыдущие версии пяти файлов в отдельную папку в каталоге настроек и выводит её путь. Другие файлы не удаляются.
+Запусти из каталога репозитория в домашней папке обычного пользователя. Скрипт проверяет Niri, сохраняет предыдущие версии шести файлов в отдельную папку в каталоге настроек и выводит её путь. Другие файлы не удаляются.
 
 ```bash
 bash install.sh
@@ -88,10 +92,10 @@ bash install-terminal.sh --packages
 
 | Конфиг | Что меняет |
 |---|---|
-| [Alacritty](.config/alacritty/alacritty.toml) | Палитра Ayu Mirage, JetBrainsMono Nerd Font, отступы и курсор |
+| [Alacritty](.config/alacritty/alacritty.toml) | Палитра Ayu Mirage, JetBrainsMono Nerd Font и окно без заголовка. Закрытие через Super+Q |
 | [Zsh](.config/zsh/arch-dotfiles.zsh) | История, дополнение команд, подсказки, подсветка синтаксиса и сокращения |
 | [Starship](.config/starship.toml) | Текущая папка, ветка и статус Git, время долгих команд и цвет результата |
-| [Fastfetch](.config/fastfetch/config.jsonc) | Краткая сводка системы по команде `ff` |
+| [Fastfetch](.config/fastfetch/config.jsonc) | Система, сеанс и оборудование с иконками по команде `ff` |
 
 Открой новый Alacritty через Super+T и выполни `zsh`. Проверь `ff`, `gs` и `ll`. Выйти можно командой `exit`. Для постоянного перехода выполни `chsh -s /usr/bin/zsh` и заново войди в учётную запись. Установщик не меняет оболочку входа.
 

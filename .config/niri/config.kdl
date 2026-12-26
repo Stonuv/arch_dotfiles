@@ -25,23 +25,41 @@ layout {
         proportion 0.66
         proportion 0.33
     }
+    shadow {
+        on
+        softness 24
+        spread 2
+        offset x=0 y=5
+        color "#080d1780"
+    }
     focus-ring { off; }
     border {
         on
-        width 5
+        width 3
         active-gradient from="#eba54d" to="#80ab24" angle=135
         inactive-color "#454e60"
         urgent-color "#e7666a"
     }
 }
 
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
 animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
     window-open {
-        duration-ms 150
+        duration-ms 140
         curve "ease-out-quad"
     }
     window-close {
-        duration-ms 150
+        duration-ms 140
         curve "ease-out-quad"
     }
 }
@@ -57,6 +75,7 @@ binds {
     Mod+D { spawn "fuzzel"; }
     Mod+E { spawn "thunar"; }
     Mod+B { spawn "firefox"; }
+    Mod+Shift+N { spawn "makoctl" "dismiss"; }
     Mod+Shift+P { spawn "pavucontrol"; }
     Mod+Shift+B { spawn "blueman-manager"; }
     Super+Alt+L { spawn "swaylock"; }
