@@ -18,6 +18,7 @@ themes = ("mirage", "dark", "light")
 files = (
     "niri/config.kdl", "waybar/style.css", "mako/config", "fuzzel/fuzzel.ini",
     "swaylock/config", "swayosd/style.css", "quickshell/mirage/shell.qml",
+    "quickshell/wallpapers/shell.qml",
     "alacritty/alacritty.toml", "starship.toml", "btop/themes/ayu-mirage.theme",
 )
 schema = "org.gnome.desktop.interface"
@@ -83,22 +84,11 @@ def write(path, data):
     os.replace(tmp.name, path)
 
 
-def reload_desktop(target, colors):
+def reload_desktop():
     sp.run(["niri", "msg", "action", "load-config-file"], check=True)
     sp.run(["makoctl", "reload"], check=True)
     sp.run(["pkill", "-USR2", "-u", str(os.getuid()), "-x", "waybar"])
-    # Only replace the wallpaper process started by this Niri configuration.
-    for proc in Path("/proc").glob("[0-9]*"):
-        try:
-            if proc.stat().st_uid != os.getuid() or (proc / "comm").read_text().strip() != "swaybg":
-                continue
-            args = (proc / "cmdline").read_bytes().split(b"\0")
-            if any(bytes(root / f"wallpapers/{t}.png") in args for t in themes):
-                os.kill(int(proc.name), 15)
-        except (OSError, ValueError):
-            continue
-    sp.run(["niri", "msg", "action", "spawn", "--", "swaybg", "-c", "#" + colors["base"],
-            "-i", str(root / f"wallpapers/{target}.png"), "-m", "fill"], check=True)
+    sp.run(["python3", home / "wallpaper.py", "restore"], check=True)
     if sp.run(["pkill", "-u", str(os.getuid()), "-x", "swayosd-server"]).returncode == 0:
         sp.run(["niri", "msg", "action", "spawn", "--", "swayosd-server"], check=True)
 
@@ -132,8 +122,6 @@ def main():
         pattern = r"(?<==)" if name in ("swaylock/config", "fuzzel/fuzzel.ini") else r"(?<=#)"
         data = re.sub(pattern + r"([a-fA-F0-9]{6})(?=(?:[a-fA-F0-9]{2})?\b)",
                       lambda m: mapping.get(m[1].lower(), m[1]), data)
-        if name == "niri/config.kdl":
-            data = re.sub(r"/wallpapers/(mirage|dark|light)\.png", f"/wallpapers/{target}.png", data)
         if data != path.read_text():
             changes[name] = data
     configure_qt(changes, state, target, colors)
@@ -172,7 +160,7 @@ def main():
         for k, v in settings.items():
             sp.run(["gsettings", "set", schema, k, v], check=True)
         if not args.offline:
-            reload_desktop(target, colors)
+            reload_desktop()
     except Exception:
         for name in changes:
             if (backup / name).exists():

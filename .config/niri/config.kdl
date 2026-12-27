@@ -116,7 +116,7 @@ spawn-sh-at-startup "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/clipboard/menu.sh\
 spawn-at-startup "swayosd-server"
 spawn-at-startup "nm-applet" "--indicator"
 spawn-at-startup "blueman-applet"
-spawn-sh-at-startup "exec swaybg -c '#191e2a' -i \"${XDG_CONFIG_HOME:-$HOME/.config}/wallpapers/mirage.png\" -m fill"
+spawn-sh-at-startup "exec python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/ayu/wallpaper.py\" restore"
 spawn-sh-at-startup "dir=\"${XDG_CONFIG_HOME:-$HOME/.config}/swayidle\"; if test -f \"$dir/enabled\"; then exec swayidle -w -C \"$dir/config\"; fi"
 
 binds {
@@ -131,6 +131,7 @@ binds {
     Mod+Shift+N { spawn "makoctl" "dismiss"; }
     Mod+Shift+P { spawn "pavucontrol"; }
     Mod+Shift+B { spawn "blueman-manager"; }
+    Mod+W repeat=false { spawn-sh "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/wallpapers/toggle.sh\""; }
     Super+Alt+L { spawn "swaylock"; }
     Mod+O { toggle-overview; }
     Mod+Q { close-window; }
