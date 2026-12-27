@@ -45,3 +45,7 @@ blue = "#a0dfff"
 magenta = "#e5d6ff"
 cyan = "#b5f5e1"
 white = "#ffffff"
+
+[terminal.shell]
+program = "/bin/sh"
+args = ["-c", 'if command -v herdr >/dev/null; then herdr; fi; exec "${SHELL:-/bin/zsh}"']
