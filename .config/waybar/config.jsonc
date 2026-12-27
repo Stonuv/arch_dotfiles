@@ -20,7 +20,7 @@
     "tooltip-format": "Приложения · Super+D",
     "on-click": "fuzzel"
   },
-  "niri/workspaces": {"format": "{value}"},
+  "niri/workspaces": {"format": "{index}"},
   "niri/window": {"max-length": 22, "tooltip": false},
   "mpris": {
     "format": "{status_icon}  {title}",
