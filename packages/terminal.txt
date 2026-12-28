@@ -2,6 +2,7 @@ alacritty
 btop
 fastfetch
 git
+neovim
 starship
 ttf-jetbrains-mono-nerd
 zsh
